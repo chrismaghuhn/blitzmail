@@ -1,0 +1,6 @@
+[toolchain]
+# GPUI is pinned to Zed v1.32.0, which needs Rust 1.100 (Zed pins 1.100.0).
+# Bump this together with the Zed tag in Cargo.toml.
+channel = "1.100.1"
+profile = "minimal"
+components = ["rustfmt", "clippy"]

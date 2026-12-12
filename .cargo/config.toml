@@ -1,0 +1,4 @@
+[net]
+# The Zed repository (where GPUI lives) is large; the git CLI fetches it much
+# faster than cargo's built-in libgit2 and shows progress.
+git-fetch-with-cli = true

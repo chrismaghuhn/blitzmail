@@ -1,0 +1,53 @@
+# BlitzMail configuration. Copy this file to
+#   Windows: %APPDATA%\BlitzMail\config.toml
+#   macOS:   ~/Library/Application Support/BlitzMail/config.toml
+#   Linux:   ~/.config/blitzmail/config.toml
+# or point BlitzMail at it with --config <file>. `blitzmail --help` prints the
+# exact paths on your machine.
+#
+# Without a config file BlitzMail starts in demo mode with generated mail.
+#
+# No passwords here: BlitzMail keeps them in the OS keychain.
+
+[account]
+name = "Max Mustermann"          # sender name on outgoing mail; may be empty
+email = "max@example.com"
+
+[imap]
+host = "imap.example.com"
+# security = "tls"               # "tls" (default) or "starttls"
+# port = 993                     # default: 993 for tls, 143 for starttls
+# username = "max@example.com"   # default: account.email
+
+# Outgoing mail. With the same username as [imap], the IMAP password is used;
+# otherwise BlitzMail asks for the SMTP password when you first send.
+[smtp]
+host = "smtp.example.com"
+# security = "tls"               # "tls" (default) or "starttls"
+# port = 465                     # default: 465 for tls, 587 for starttls
+# username = "max@example.com"   # default: account.email
+
+# Sign in with OAuth2 in the browser instead of a password (Gmail without app
+# passwords, Microsoft 365 / Outlook.com). You need an OAuth client of your
+# own, registered with the provider as a desktop / installed app; see
+# README.md ("Accounts and OAuth2"). Its secret is not a user secret.
+# [oauth]
+# provider = "google"            # or "microsoft"
+# client_id = "1234-abc.apps.googleusercontent.com"
+# client_secret = "GOCSPX-…"     # Google issues one; Microsoft doesn't
+
+# Several accounts: instead of [account], [imap] and [smtp] above, list each
+# as an [[accounts]] block (the sidebar shows them in this order):
+#
+# [[accounts]]
+# name = "Max Mustermann"
+# email = "max@gmail.com"
+# imap = { host = "imap.gmail.com" }
+# smtp = { host = "smtp.gmail.com" }
+# oauth = { provider = "google", client_id = "…", client_secret = "…" }
+#
+# [[accounts]]
+# name = "Max (Posteo)"
+# email = "max@posteo.de"
+# imap = { host = "posteo.de" }
+# smtp = { host = "posteo.de", security = "starttls" }

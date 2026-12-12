@@ -1,0 +1,88 @@
+[package]
+name = "blitzmail"
+version = "0.1.0"
+edition = "2024"
+description = "A fast, local-first, keyboard-driven email client built with GPUI."
+publish = false
+
+[dependencies]
+# UI: GPUI straight from the Zed repository, pinned to the Zed v1.32.0 release.
+# `gpui_platform` provides the native backends (DirectX on Windows, Metal on
+# macOS, Wayland/X11 on Linux) and the `application()` entry point.
+gpui = { git = "https://github.com/zed-industries/zed", tag = "v1.32.0" }
+gpui_platform = { git = "https://github.com/zed-industries/zed", tag = "v1.32.0", default-features = false, features = [
+    "font-kit",
+    "wayland",
+    "x11",
+] }
+
+# Sync engine runtime. Runs on its own threads, never on the GPUI main thread.
+tokio = { version = "1.54", features = ["rt-multi-thread", "macros", "sync", "time", "net"] }
+
+# Mail protocols: IMAP (sync + IDLE) and SMTP (sending).
+async-imap = { version = "0.12", default-features = false, features = ["runtime-tokio"] }
+futures-util = "0.3"
+# TLS for IMAP: rustls with ring, certificates checked against the OS trust store.
+tokio-rustls = { version = "0.26", default-features = false, features = ["ring", "tls12", "logging"] }
+rustls-platform-verifier = "0.7"
+# SMTP with the same TLS setup. No connection pool (one connection per send)
+# and no `hostname` feature: the machine's name stays out of sent mail.
+lettre = { version = "0.11", default-features = false, features = [
+    "builder",
+    "smtp-transport",
+    "tokio1-rustls",
+    "ring",
+    "rustls-platform-verifier",
+] }
+
+# MIME parsing and HTML -> text conversion for the reading pane.
+mail-parser = "1.0"
+html2text = "0.17"
+# Decoding attachments fetched part by part (both already come with lettre).
+base64 = "0.22"
+quoted_printable = "0.5"
+
+# Local cache with FTS5 full-text search. The `sqlite` feature builds a bundled SQLite.
+sqlx = { version = "0.9", default-features = false, features = [
+    "runtime-tokio",
+    "sqlite",
+    "macros",
+    "migrate",
+    "chrono",
+] }
+
+# Credentials in the OS keychain. Since keyring v4 the library API lives in
+# `keyring-core`, with one credential-store crate per platform (see below).
+keyring-core = "1.1"
+
+# config.toml, platform config/data directories, error handling.
+serde = { version = "1", features = ["derive"] }
+toml = "1"
+dirs = "6"
+anyhow = "1"
+# The diagnostic log (blitzmail.log); also collects other crates' warnings.
+log = "0.4"
+
+chrono = "0.4"
+scraper = { version = "0.29", default-features = false }
+ureq = { version = "3.6", default-features = false, features = ["rustls-no-provider", "platform-verifier"] }
+ego-tree = "0.11"
+serde_json = "1"
+ring = "0.17"
+
+[target.'cfg(target_os = "windows")'.dependencies]
+windows-native-keyring-store = "1.1"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+apple-native-keyring-store = { version = "1.0", features = ["keychain"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+zbus-secret-service-keyring-store = { version = "1.0", features = ["crypto-rust"] }
+
+[dev-dependencies]
+# Headless window + simulated keystrokes for UI flow tests.
+gpui = { git = "https://github.com/zed-industries/zed", tag = "v1.32.0", features = ["test-support"] }
+
+[profile.dev]
+# GPUI is big: limited debug info keeps link times and target/ size reasonable.
+debug = "limited"

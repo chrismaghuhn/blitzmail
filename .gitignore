@@ -1,0 +1,46 @@
+# Rust / GPUI build output
+/target
+**/*.pdb
+*.pdb
+*.exe
+*.dll
+*.lib
+*.obj
+*.ilk
+*.exp
+
+
+# Cargo caches (the .cargo/config.toml itself is tracked)
+.cargo/registry/
+.cargo/git/
+
+# Local configuration, credentials, mail data
+/config.toml
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+blitzmail.lock
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.log
+
+# Editor and OS junk
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+desktop.ini
+.DS_Store
+$RECYCLE.BIN/
+
+# Scratch material that must not be committed
+notes/.freebuff/
+notes/data/**/*.sqlite*
