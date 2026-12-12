@@ -121,4 +121,4 @@ compile, but some paths are not tried against every mail provider.
 
 ## License
 
-No license is set yet.
+MIT. See [LICENSE](LICENSE).
