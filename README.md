@@ -96,9 +96,10 @@ Mail data, attachments and the diagnostic log go to `%LOCALAPPDATA%\BlitzMail`.
 
 ## Project status
 
-Early work in progress. There are no releases yet, and the config format and
-the internal design can still change. The features above are in the tree and
-compile, but some paths are not tried against every mail provider.
+Early work in progress. The first build is [v0.1.0](https://github.com/chrismaghuhn/blitzmail/releases/tag/v0.1.0),
+and the config format and the internal design can still change. Google OAuth2
+sign-in was checked against a live Gmail account with the v0.1.0 exe; the rest
+compiles and has tests, but some paths are not tried against every provider.
 
 ## Project layout
 
